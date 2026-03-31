@@ -1,0 +1,576 @@
+/* ====== FLM-EXACT: CENTERED GLASSMORPHIC HERO (Frontlines Edutech Clone) ====== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ─── PAGE WRAPPER ─────────────────────────────────────────── */
+.tcg-page {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #000;
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* ─── OUTER HERO (full-width black bg + glow edges) ────────── */
+.tcg-outer-hero {
+  position: relative;
+  width: 100%;
+  background: #000;
+  padding: 60px 20px 0;
+  overflow: hidden;
+}
+
+/* Dark overlay when a background image is used */
+.tcg-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.70);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Ensure glow and card sit above the overlay */
+.tcg-glow-left,
+.tcg-glow-right,
+.tcg-hero-card,
+.tcg-stats-bar {
+  position: relative;
+  z-index: 2;
+}
+
+/* Blue glow leaks on left and right — exactly like FLM */
+.tcg-glow-left,
+.tcg-glow-right {
+  position: absolute;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.tcg-glow-left {
+  left: 0;
+  background: radial-gradient(ellipse at left center, rgba(30, 80, 220, 0.28) 0%, transparent 70%);
+}
+.tcg-glow-right {
+  right: 0;
+  background: radial-gradient(ellipse at right center, rgba(30, 80, 220, 0.28) 0%, transparent 70%);
+}
+
+/* ─── CENTERED HERO CARD ───────────────────────────────────── */
+.tcg-hero-card {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 48px 56px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.6), inset 0 0 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── LEFT: TEXT CONTENT ───────────────────────────────────── */
+.tcg-hero-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.tcg-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 20px;
+  backdrop-filter: blur(8px);
+  width: fit-content;
+}
+
+.tcg-hero-title {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+}
+
+.tcg-hero-desc {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.75;
+  margin: 0 0 28px 0;
+  max-width: 480px;
+}
+
+/* ─── CTA BUTTONS ──────────────────────────────────────────── */
+.tcg-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.tcg-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff6b00, #ffaa00);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(255, 107, 0, 0.38);
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.tcg-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255, 107, 0, 0.5);
+}
+
+.tcg-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.tcg-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+.tcg-btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ─── QUICK INFO PILLS ─────────────────────────────────────── */
+.tcg-info-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tcg-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+/* ─── RIGHT: COURSE IMAGE ──────────────────────────────────── */
+.tcg-hero-right {
+  flex-shrink: 0;
+  width: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tcg-course-img {
+  width: 100%;
+  max-width: 300px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tcg-img-placeholder {
+  width: 240px;
+  height: 240px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── STATS BAR (below card — exactly FLM) ─────────────────── */
+.tcg-stats-bar {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 20px 40px;
+  gap: 10px;
+}
+
+.tcg-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+
+.tcg-stat-emoji {
+  font-size: 28px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.tcg-stat-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.tcg-stat-item strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+.tcg-stat-item span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 3px;
+}
+
+/* ─── MAIN CONTENT BELOW ───────────────────────────────────── */
+.tcg-main-content {
+  max-width: 1100px;
+  margin: 60px auto 80px;
+  padding: 0 20px;
+}
+
+.tcg-section {
+  margin-bottom: 70px;
+}
+
+.tcg-section-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 30px;
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+/* Before/After */
+.tcg-transform-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.tcg-transform-box {
+  flex: 1;
+  min-width: 260px;
+  border-radius: 18px;
+  padding: 30px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tcg-box-before {
+  background: rgba(255, 60, 60, 0.08);
+  border-color: rgba(255, 60, 60, 0.2);
+}
+.tcg-box-after {
+  background: rgba(20, 200, 100, 0.08);
+  border-color: rgba(20, 200, 100, 0.2);
+}
+.tcg-transform-box h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.tcg-transform-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tcg-transform-box li {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.tcg-transform-box li:last-child { border-bottom: none; }
+.tcg-arrow {
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+/* Learn List */
+.tcg-learn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.tcg-learn-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+.tcg-check {
+  color: #22c55e;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Methodology */
+.tcg-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.tcg-method-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 26px 24px;
+  transition: transform 0.25s;
+}
+.tcg-method-card:hover { transform: translateY(-3px); }
+.tcg-method-icon { font-size: 28px; margin-bottom: 12px; }
+.tcg-method-card h5 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px;
+}
+.tcg-method-card p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Projects */
+.tcg-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.tcg-project-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 26px 24px;
+  transition: transform 0.25s;
+}
+.tcg-project-card:hover { transform: translateY(-3px); }
+.tcg-proj-icon { font-size: 32px; margin-bottom: 14px; }
+.tcg-project-card h4 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px;
+}
+.tcg-project-card p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Testimonials */
+.tcg-testimonials {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.tcg-testimonial-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 26px 24px;
+}
+.tcg-review {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  margin: 0 0 20px;
+  font-style: italic;
+}
+.tcg-reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tcg-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color, #fbbf24), var(--primary-color, #4f8df7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  flex-shrink: 0;
+}
+.tcg-reviewer strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+.tcg-reviewer span {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* FAQ */
+.tcg-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tcg-faq-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+.tcg-faq-item h5 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px;
+}
+.tcg-faq-item p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* Curriculum */
+.tcg-video-count {
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 18px;
+}
+.tcg-no-videos {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+}
+.tcg-curriculum {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tcg-curr-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.tcg-curr-item.unlocked:hover { background: rgba(255, 255, 255, 0.08); }
+.tcg-curr-item.locked { opacity: 0.6; }
+.tcg-curr-icon { font-size: 18px; flex-shrink: 0; }
+.tcg-curr-info { flex: 1; min-width: 0; }
+.tcg-curr-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+.tcg-curr-desc {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 3px;
+}
+.tcg-curr-action {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+.tcg-curr-item.unlocked .tcg-curr-action { color: #22c55e; }
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .tcg-hero-card {
+    flex-direction: column;
+    padding: 36px 28px;
+    text-align: center;
+  }
+  .tcg-hero-right { width: 100%; }
+  .tcg-hero-desc { max-width: 100%; }
+  .tcg-btn-row { justify-content: center; }
+  .tcg-info-pills { justify-content: center; }
+  .tcg-stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .tcg-learn-list { grid-template-columns: 1fr; }
+  .tcg-method-grid, .tcg-project-grid, .tcg-testimonials { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .tcg-hero-title { font-size: 26px; }
+  .tcg-btn-primary, .tcg-btn-secondary { width: 100%; justify-content: center; }
+  .tcg-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px 20px;
+    gap: 16px;
+  }
+  .tcg-section-title { font-size: 22px; }
+}
+
+/* ─── SYLLABUS ACCORDION (Dark Mode) ───────────────────────── */
+.tcg-syllabus-accordion { display: flex; flex-direction: column; gap: 12px; }
+.tcg-acc-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 12px; overflow: hidden; transition: all 0.3s ease; }
+.tcg-acc-item.open { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.15); }
+.tcg-acc-header { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+.tcg-acc-header h4 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+.tcg-acc-icon { font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.6); }
+.tcg-acc-item.open .tcg-acc-icon { color: #fff; }
+.tcg-acc-body { border-top: 1px solid rgba(255, 255, 255, 0.05); background: rgba(0, 0, 0, 0.2); padding: 10px; }
+.tcg-acc-body .tcg-curr-item { border: none !important; background: transparent !important; margin-bottom: 4px; padding: 12px 16px; }
+.tcg-acc-body .tcg-curr-item:hover { background: rgba(255, 255, 255, 0.05) !important; }

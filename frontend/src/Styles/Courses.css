@@ -1,0 +1,182 @@
+/* =======================================
+   COURSES PAGE — Reference Card Style
+   ======================================= */
+
+.courses-page {
+  background: #f4f6f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Grid ── */
+.courses-page .course-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.no-courses {
+  grid-column: 1/-1;
+  text-align: center;
+  color: #64748b;
+  padding: 60px;
+}
+
+/* ── Card shell ── */
+.cc-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+.cc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+
+/* ── Thumbnail ── */
+.cc-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10; /* Better aspect ratio for course cards */
+  height: auto;
+  background: #1e2642;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cc-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; /* Center centering is usually better for wide range of images */
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.cc-card:hover .cc-thumb-img {
+  transform: scale(1.08);
+}
+
+/* Dark overlay + centered category label */
+.cc-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,15,40,0.75) 0%, rgba(10,15,40,0.20) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 14px;
+}
+.cc-category-overlay {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+}
+
+/* "All Levels" badge — top right */
+.cc-level-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fff;
+  color: #78350f;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* ── Card Body ── */
+.cc-body {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Category tag (blue link style) */
+.cc-category-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Title */
+.cc-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.4;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Instructor */
+.cc-instructor {
+  font-size: 12.5px;
+  color: #d97706;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+/* Meta row: star rating + duration */
+.cc-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #4b5563;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cc-star { color: #f59e0b; }
+.cc-rating { font-weight: 700; color: #1f2937; }
+.cc-dot { color: #9ca3af; }
+.cc-duration { color: #6b7280; }
+
+/* Divider */
+.cc-divider {
+  border: none;
+  border-top: 1px solid #f3f4f6;
+  margin-bottom: 12px;
+}
+
+/* Footer: lessons left, price right */
+.cc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.cc-lessons {
+  font-size: 12.5px;
+  color: #6b7280;
+}
+.cc-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #2563eb;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .courses-page .course-list {
+    grid-template-columns: 1fr;
+    padding: 24px 16px 40px;
+  }
+}

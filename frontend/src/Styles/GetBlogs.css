@@ -1,0 +1,226 @@
+/* ================= PAGE ================= */
+.blog-list-page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f8fafc, #fff);
+  padding: 60px 5%;
+  margin-top: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= HEADER ================= */
+.blog-header {
+  text-align: center;
+  margin-bottom: 60px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.blog-list-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.blog-list-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ================= GRID ================= */
+.blog-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ================= CARD ================= */
+.blog-list-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-list-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: #e2e8f0;
+}
+
+/* ================= IMAGE ================= */
+.blog-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
+}
+
+.blog-list-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.blog-list-card:hover .blog-list-img {
+  transform: scale(1.05);
+}
+
+.blog-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* ================= CONTENT ================= */
+.blog-list-content {
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9f1239;
+  /* Burgundy */
+  background: #fff1f2;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.blog-list-content h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.blog-list-content p {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex-grow: 1;
+  /* Pushes button to bottom */
+}
+
+/* ================= BUTTON ================= */
+.read-more-btn {
+  background: none;
+  border: none;
+  color: #9f1239;
+  /* Burgundy */
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.read-more-btn:hover {
+  color: #be123c;
+  /* Slightly Lighter Burgundy */
+  text-decoration: underline;
+}
+
+/* ================= EMPTY STATE ================= */
+.no-blogs {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  color: #64748b;
+  font-size: 18px;
+}
+
+/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .blog-list-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-list-page {
+    padding: 40px 20px;
+  }
+
+  .blog-list-title {
+    font-size: 32px;
+  }
+
+  .blog-list-subtitle {
+    font-size: 16px;
+  }
+
+  /* Adjust grid for tablets to be flexible */
+  .blog-list-grid {
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-list-page {
+    padding: 30px 16px;
+    margin-top: 70px;
+    /* Account for smaller mobile nav */
+  }
+
+  .blog-header {
+    margin-bottom: 40px;
+  }
+
+  .blog-list-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  /* Stack cards on mobile */
+  .blog-list-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .blog-list-card {
+    border-radius: 16px;
+  }
+
+  .blog-img-wrapper {
+    height: 200px;
+  }
+
+  .blog-list-content {
+    padding: 20px;
+  }
+
+  .blog-list-content h3 {
+    font-size: 20px;
+  }
+}
